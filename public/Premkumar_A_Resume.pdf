@@ -1,0 +1,490 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+7 0 obj
+<< /Length 9415 >>
+stream
+0.040 0.070 0.140 rg
+BT
+/F2 20.00 Tf
+1 0 0 1 42.00 746.00 Tm
+(PREMKUMAR A) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 9.60 Tf
+1 0 0 1 42.00 730.00 Tm
+(Software Development Engineer \(SDE\) Intern | Full-Stack, Distributed Systems & GenAI) Tj
+ET
+0.250 0.300 0.380 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 42.00 717.00 Tm
+(+91 82484 57996  |  premanbu12@gmail.com  |  linkedin.com/in/premkumar-ece  |  github.com/premkumar2508) Tj
+ET
+0.160 0.280 0.560 RG
+1.00 w
+42.00 707.00 m 570.00 707.00 l S
+0.070 0.120 0.250 rg
+BT
+/F2 9.50 Tf
+1 0 0 1 42.00 689.00 Tm
+(PROFESSIONAL SUMMARY) Tj
+ET
+0.720 0.770 0.850 RG
+0.50 w
+42.00 685.00 m 570.00 685.00 l S
+0.150 0.180 0.240 rg
+BT
+/F1 8.90 Tf
+1 0 0 1 42.00 672.00 Tm
+(Software Development Engineer with 6 months of production internship experience building full-stack web applications, REST APIs,) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.90 Tf
+1 0 0 1 42.00 659.60 Tm
+(and AI-assisted workflows using TypeScript, React, Next.js, Node.js, and Python. Solid foundation in Data Structures, Algorithms,) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.90 Tf
+1 0 0 1 42.00 647.20 Tm
+(Object-Oriented Design, SQL/NoSQL databases, and foundational Retrieval-Augmented Generation \(RAG\) & Model Context) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.90 Tf
+1 0 0 1 42.00 634.80 Tm
+(Protocol \(MCP\) concepts. Proven ownership across the SDLC-from feature implementation and code reviews to Dockerized) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.90 Tf
+1 0 0 1 42.00 622.40 Tm
+(deployment and API latency optimization.) Tj
+ET
+0.070 0.120 0.250 rg
+BT
+/F2 9.50 Tf
+1 0 0 1 42.00 602.00 Tm
+(TECHNICAL SKILLS) Tj
+ET
+0.720 0.770 0.850 RG
+0.50 w
+42.00 598.00 m 570.00 598.00 l S
+0.080 0.120 0.220 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 42.00 585.00 Tm
+(Languages) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 585.00 Tm
+(TypeScript, JavaScript \(ES6+\), Python, SQL, C, HTML5, CSS3) Tj
+ET
+0.080 0.120 0.220 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 42.00 571.80 Tm
+(Frontend & Backend) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 571.80 Tm
+(React.js, Next.js, Node.js, Express.js, RESTful APIs, WebSockets \(Socket.IO\), JWT & RBAC Auth) Tj
+ET
+0.080 0.120 0.220 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 42.00 558.60 Tm
+(GenAI & AI Tooling) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 558.60 Tm
+(Retrieval-Augmented Generation \(RAG\) Basics, Model Context Protocol \(MCP\) Servers \(Basics\), LLM) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 547.20 Tm
+(API Integration, AI-Assisted Development) Tj
+ET
+0.080 0.120 0.220 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 42.00 534.00 Tm
+(Databases & Cloud) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 534.00 Tm
+(PostgreSQL, MongoDB, MySQL, Redis \(Basics\), AWS Fundamentals \(EC2, S3\), Docker \(Basics\), CI/CD) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 522.60 Tm
+(\(GitHub Actions\), Git) Tj
+ET
+0.080 0.120 0.220 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 42.00 509.40 Tm
+(Core CS Fundamentals) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 509.40 Tm
+(Data Structures & Algorithms \(Arrays, Linked Lists, Trees, Graphs - Basics\), Object-Oriented Design) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 160.00 498.00 Tm
+(\(OOD\), DBMS, Operating Systems, Computer Networks, SDLC) Tj
+ET
+0.070 0.120 0.250 rg
+BT
+/F2 9.50 Tf
+1 0 0 1 42.00 476.80 Tm
+(EXPERIENCE) Tj
+ET
+0.720 0.770 0.850 RG
+0.50 w
+42.00 472.80 m 570.00 472.80 l S
+0.060 0.100 0.200 rg
+BT
+/F2 9.30 Tf
+1 0 0 1 42.00 459.80 Tm
+(Full Stack Developer Intern - Tacbot Inc.) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 441.60 459.80 Tm
+(May 2026 - Present \(6 Months\)) Tj
+ET
+0.350 0.420 0.520 rg
+BT
+/F3 8.20 Tf
+1 0 0 1 42.00 448.30 Tm
+(Next.js | TypeScript | React | Node.js | REST APIs | GenAI Workflows) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 435.80 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 435.80 Tm
+(Owned end-to-end development of enterprise case-management and operational analytics modules using Next.js, TypeScript, and) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 424.00 Tm
+(modular UI architecture, accelerating feature delivery across sprint cycles.) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 410.20 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 410.20 Tm
+(Designed and integrated high-throughput REST API workflows supporting server-side pagination, multi-parameter filtering, and) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 398.40 Tm
+(real-time status tracking for large incident datasets.) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 384.60 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 384.60 Tm
+(Collaborated with cross-functional engineers on AI-assisted triage features, leveraging GenAI tooling, RAG context patterns, and) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 372.80 Tm
+(automated CI/CD checks to improve code quality and reduce manual resolution overhead.) Tj
+ET
+0.060 0.100 0.200 rg
+BT
+/F2 9.30 Tf
+1 0 0 1 42.00 354.00 Tm
+(Full Stack Developer Intern - Academic & Client Engineering Projects) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 506.45 354.00 Tm
+(2025 - Apr 2026) Tj
+ET
+0.350 0.420 0.520 rg
+BT
+/F3 8.20 Tf
+1 0 0 1 42.00 342.50 Tm
+(Node.js | Express | PostgreSQL | MongoDB | Docker | GitHub Actions) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 330.00 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 330.00 Tm
+(Architected and shipped 4 full-stack applications end-to-end, designing 30+ REST endpoints with structured middleware for) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 318.20 Tm
+(schema validation, centralized error handling, and JWT role-based access control.) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 304.40 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 304.40 Tm
+(Optimized high-latency list endpoints using compound database indexes and paginated queries, reducing average API response time) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 292.60 Tm
+(from ~850 ms to under 120 ms \(85% latency reduction\).) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 278.80 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 278.80 Tm
+(Containerized microservices with Docker and automated build, test, and deployment workflows via GitHub Actions, eliminating) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 267.00 Tm
+(manual release steps.) Tj
+ET
+0.070 0.120 0.250 rg
+BT
+/F2 9.50 Tf
+1 0 0 1 42.00 246.20 Tm
+(TECHNICAL PROJECTS) Tj
+ET
+0.720 0.770 0.850 RG
+0.50 w
+42.00 242.20 m 570.00 242.20 l S
+0.060 0.100 0.200 rg
+BT
+/F2 9.30 Tf
+1 0 0 1 42.00 229.20 Tm
+(Twinscape - Real-Time Distributed Telemetry & Monitoring Platform) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 465.08 229.20 Tm
+(SHRISTI 2025 Semifinalist) Tj
+ET
+0.350 0.420 0.520 rg
+BT
+/F3 8.20 Tf
+1 0 0 1 42.00 217.70 Tm
+(React | Node.js | Express | Socket.IO | MongoDB | Docker | MQTT) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 205.20 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 205.20 Tm
+(Engineered a low-latency, event-driven ingestion service bridging MQTT telemetry streams to WebSocket clients at <100 ms) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 193.40 Tm
+(end-to-end latency for real-time operational monitoring.) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 179.60 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 179.60 Tm
+(Designed time-series MongoDB collections with compound indexes, TTL data retention, and JWT-authenticated RBAC;) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 167.80 Tm
+(containerized services with Docker Compose.) Tj
+ET
+0.060 0.100 0.200 rg
+BT
+/F2 9.30 Tf
+1 0 0 1 42.00 149.00 Tm
+(DevTrack - Scalable Task Management & Automated Testing Platform) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 496.04 149.00 Tm
+(Full-Stack | CI/CD) Tj
+ET
+0.350 0.420 0.520 rg
+BT
+/F3 8.20 Tf
+1 0 0 1 42.00 137.50 Tm
+(React | TypeScript | Express | MongoDB | Redis | Jest | Supertest) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 125.00 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 125.00 Tm
+(Built a TypeScript single-page application with optimistic UI updates backed by an Express API featuring refresh-token rotation,) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 113.20 Tm
+(Redis session caching, and sliding-window rate limiting.) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.80 Tf
+1 0 0 1 45.00 99.40 Tm
+(-) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 99.40 Tm
+(Implemented automated integration tests \(Jest/Supertest\) wired into a GitHub Actions CI pipeline for continuous regression) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.80 Tf
+1 0 0 1 54.00 87.60 Tm
+(verification on every pull request.) Tj
+ET
+0.070 0.120 0.250 rg
+BT
+/F2 9.50 Tf
+1 0 0 1 42.00 66.80 Tm
+(EDUCATION) Tj
+ET
+0.720 0.770 0.850 RG
+0.50 w
+42.00 62.80 m 570.00 62.80 l S
+0.060 0.100 0.200 rg
+BT
+/F2 9.00 Tf
+1 0 0 1 42.00 49.80 Tm
+(B.E. Electronics & Communication Engineering - Sri Ramakrishna Engineering College) Tj
+ET
+0.160 0.280 0.560 rg
+BT
+/F2 8.60 Tf
+1 0 0 1 492.60 49.80 Tm
+(Expected May 2027) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 42.00 37.80 Tm
+(CGPA: 8.36 / 10) Tj
+ET
+0.150 0.180 0.240 rg
+BT
+/F1 8.60 Tf
+1 0 0 1 42.00 24.80 Tm
+(HSC \(Class XII\): P.A. Vidhya Bhavan Higher Secondary School - 93% \(2021\)  |  SSLC \(Class X\): 93% \(2019\)) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000337 00000 n 
+0000000412 00000 n 
+0000000490 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+9957
+%%EOF
