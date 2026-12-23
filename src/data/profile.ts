@@ -1,4 +1,5 @@
 export const PROFILE = {
+  siteUrl: "https://premkumar-25087-portfolio.vercel.app",
   name: "Premkumar A",
   monogram: "PK.",
   title: "Software Development Engineer",
@@ -9,7 +10,7 @@ export const PROFILE = {
   heroHeadlineLine2: "Engineering",
   heroHeadlineHighlight2: "experiences.",
   heroIntro:
-    "I'm Premkumar, a Software Development Engineer passionate about building scalable full-stack applications, real-time distributed systems, and AI-powered solutions.",
+    "I'm Premkumar A, a Software Development Engineer passionate about building scalable full-stack applications, real-time distributed systems, and AI-powered solutions.",
   heroTags: [
     "Software Development Engineer Intern",
     "Full-Stack Engineering",

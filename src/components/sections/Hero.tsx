@@ -50,6 +50,10 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="font-sans text-[2.65rem] font-semibold leading-[1.03] tracking-[-0.04em] text-[#0F172A] dark:text-[#F8FAFC] sm:text-[3.65rem] lg:text-[4.1rem]"
             >
+              <span className="mb-3 block font-mono text-xs font-medium uppercase tracking-[0.2em] text-slate-600 dark:text-[#94A3B8] sm:text-[13px]">
+                {PROFILE.name} <span className="text-sky-600 dark:text-[#43D9FF]">—</span>{" "}
+                {PROFILE.title}
+              </span>
               <span className="block">
                 {PROFILE.heroHeadlineLine1}{" "}
                 <span className="text-gradient-blue">
