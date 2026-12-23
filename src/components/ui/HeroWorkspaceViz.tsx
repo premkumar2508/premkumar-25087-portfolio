@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { RotateCcw } from "lucide-react";
 import { useTheme } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
+
+const VIEW_W = 480;
+const VIEW_H = 296;
+const BOX_W = 104;
+const BOX_H = 48;
+const PAD = 8;
 
 interface TopologyNode {
   id: string;
@@ -14,6 +21,11 @@ interface TopologyNode {
   protocol: string;
   detail: string;
   accent: "blue" | "cyan";
+}
+
+interface NodePos {
+  x: number;
+  y: number;
 }
 
 const NODES: TopologyNode[] = [
@@ -79,10 +91,17 @@ const NODES: TopologyNode[] = [
   },
 ];
 
+const INITIAL_POSITIONS: Record<string, NodePos> = NODES.reduce(
+  (acc, node) => {
+    acc[node.id] = { x: node.x, y: node.y };
+    return acc;
+  },
+  {} as Record<string, NodePos>
+);
+
 const EDGES: {
   from: string;
   to: string;
-  path: string;
   dur: string;
   darkColor: string;
   lightColor: string;
@@ -90,7 +109,6 @@ const EDGES: {
   {
     from: "client",
     to: "api",
-    path: "M 122 86 C 170 86, 175 138, 198 144",
     dur: "2.8s",
     darkColor: "#5B8CFF",
     lightColor: "#2563EB",
@@ -98,7 +116,6 @@ const EDGES: {
   {
     from: "mqtt",
     to: "api",
-    path: "M 122 216 C 170 216, 175 164, 198 156",
     dur: "2.1s",
     darkColor: "#43D9FF",
     lightColor: "#0284C7",
@@ -106,7 +123,6 @@ const EDGES: {
   {
     from: "api",
     to: "auth",
-    path: "M 282 138 C 325 126, 330 74, 356 70",
     dur: "2.6s",
     darkColor: "#43D9FF",
     lightColor: "#0284C7",
@@ -114,7 +130,6 @@ const EDGES: {
   {
     from: "api",
     to: "db",
-    path: "M 282 151 C 315 151, 326 151, 356 151",
     dur: "1.9s",
     darkColor: "#5B8CFF",
     lightColor: "#2563EB",
@@ -122,12 +137,38 @@ const EDGES: {
   {
     from: "api",
     to: "rag",
-    path: "M 282 164 C 325 178, 330 228, 356 234",
     dur: "3.1s",
     darkColor: "#43D9FF",
     lightColor: "#0284C7",
   },
 ];
+
+function computeEdgePath(a: NodePos, b: NodePos): string {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    const dir = dx >= 0 ? 1 : -1;
+    const x1 = a.x + (dir * BOX_W) / 2;
+    const y1 = a.y;
+    const x2 = b.x - (dir * BOX_W) / 2;
+    const y2 = b.y;
+    const pull = Math.max(32, Math.abs(x2 - x1) * 0.48);
+    return `M ${x1} ${y1} C ${x1 + dir * pull} ${y1}, ${x2 - dir * pull} ${y2}, ${x2} ${y2}`;
+  }
+
+  const dir = dy >= 0 ? 1 : -1;
+  const x1 = a.x;
+  const y1 = a.y + (dir * BOX_H) / 2;
+  const x2 = b.x;
+  const y2 = b.y - (dir * BOX_H) / 2;
+  const pull = Math.max(24, Math.abs(y2 - y1) * 0.48);
+  return `M ${x1} ${y1} C ${x1} ${y1 + dir * pull}, ${x2} ${y2 - dir * pull}, ${x2} ${y2}`;
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
 
 const STREAM_LOGS = [
   {
@@ -161,10 +202,18 @@ export function HeroWorkspaceViz() {
   const { theme, mounted } = useTheme();
   const isLight = mounted && theme === "light";
 
+  const svgRef = useRef<SVGSVGElement>(null);
+  const dragOffsetRef = useRef<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
+
+  const [positions, setPositions] =
+    useState<Record<string, NodePos>>(INITIAL_POSITIONS);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [hasMoved, setHasMoved] = useState(false);
   const [selectedId, setSelectedId] = useState<string>("api");
   const [logIndex, setLogIndex] = useState(0);
 
   const selectedNode = NODES.find((n) => n.id === selectedId) ?? NODES[2];
+  const apiPos = positions.api;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -172,6 +221,79 @@ export function HeroWorkspaceViz() {
     }, 2800);
     return () => clearInterval(timer);
   }, []);
+
+  const toSvgCoords = (clientX: number, clientY: number): NodePos | null => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const transformed = pt.matrixTransform(ctm.inverse());
+    return { x: transformed.x, y: transformed.y };
+  };
+
+  const handlePointerDown = (
+    e: React.PointerEvent<SVGGElement>,
+    nodeId: string
+  ) => {
+    e.preventDefault();
+    const coords = toSvgCoords(e.clientX, e.clientY);
+    if (!coords) return;
+
+    const currentPos = positions[nodeId];
+    dragOffsetRef.current = {
+      dx: currentPos.x - coords.x,
+      dy: currentPos.y - coords.y,
+    };
+    setSelectedId(nodeId);
+    setDraggingId(nodeId);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (
+    e: React.PointerEvent<SVGGElement>,
+    nodeId: string
+  ) => {
+    if (draggingId !== nodeId) return;
+    const coords = toSvgCoords(e.clientX, e.clientY);
+    if (!coords) return;
+
+    const nextX = clamp(
+      coords.x + dragOffsetRef.current.dx,
+      BOX_W / 2 + PAD,
+      VIEW_W - BOX_W / 2 - PAD
+    );
+    const nextY = clamp(
+      coords.y + dragOffsetRef.current.dy,
+      BOX_H / 2 + PAD,
+      VIEW_H - BOX_H / 2 - PAD
+    );
+
+    setPositions((prev) => ({
+      ...prev,
+      [nodeId]: { x: nextX, y: nextY },
+    }));
+    setHasMoved(true);
+  };
+
+  const handlePointerEnd = (
+    e: React.PointerEvent<SVGGElement>,
+    nodeId: string
+  ) => {
+    if (draggingId !== nodeId) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setDraggingId(null);
+  };
+
+  const handleReset = () => {
+    setPositions(INITIAL_POSITIONS);
+    setHasMoved(false);
+    setDraggingId(null);
+  };
 
   const visibleLogs = [
     STREAM_LOGS[(logIndex + STREAM_LOGS.length - 2) % STREAM_LOGS.length],
@@ -204,12 +326,24 @@ export function HeroWorkspaceViz() {
               SYSTEM_TOPOLOGY // LIVE
             </span>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[10px] text-sky-600 dark:text-[#43D9FF]">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-500 opacity-75 dark:bg-[#43D9FF]" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-[#43D9FF]" />
-            </span>
-            <span>NOMINAL</span>
+          <div className="flex items-center gap-2.5 font-mono text-[10px]">
+            {hasMoved ? (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1 rounded-full border border-slate-900/12 bg-white/90 px-2 py-0.5 text-[9.5px] text-slate-600 transition-colors hover:border-blue-600/40 hover:text-slate-950 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#CBD5E1] dark:hover:border-[#43D9FF]/50 dark:hover:text-[#F8FAFC]"
+              >
+                <RotateCcw className="h-2.5 w-2.5" />
+                <span>Reset</span>
+              </button>
+            ) : null}
+            <div className="flex items-center gap-2 text-sky-600 dark:text-[#43D9FF]">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-500 opacity-75 dark:bg-[#43D9FF]" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-[#43D9FF]" />
+              </span>
+              <span>NOMINAL</span>
+            </div>
           </div>
         </div>
 
@@ -229,10 +363,11 @@ export function HeroWorkspaceViz() {
           </span>
 
           <svg
-            viewBox="0 0 480 296"
-            className="h-auto w-full select-none"
+            ref={svgRef}
+            viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+            className="h-auto w-full select-none overflow-visible"
             role="img"
-            aria-label="Interactive distributed system architecture diagram"
+            aria-label="Interactive draggable distributed system architecture diagram"
           >
             <defs>
               <filter id="node-glow" x="-40%" y="-40%" width="180%" height="180%">
@@ -241,32 +376,38 @@ export function HeroWorkspaceViz() {
               </filter>
             </defs>
 
-            {/* Subtle concentric telemetry rings */}
+            {/* Subtle concentric telemetry rings following the API Gateway hub */}
             <circle
-              cx="240"
-              cy="150"
+              cx={apiPos.x}
+              cy={apiPos.y}
               r="76"
               fill="none"
               stroke={isLight ? "rgba(37,99,235,0.12)" : "rgba(91,140,255,0.08)"}
               strokeDasharray="3 5"
             />
             <circle
-              cx="240"
-              cy="150"
+              cx={apiPos.x}
+              cy={apiPos.y}
               r="118"
               fill="none"
               stroke={isLight ? "rgba(15,23,42,0.06)" : "rgba(255,255,255,0.04)"}
             />
 
-            {/* Edges + animated packet pulses */}
+            {/* Edges + animated packet pulses following live node positions */}
             {EDGES.map((edge) => {
+              const fromPos = positions[edge.from];
+              const toPos = positions[edge.to];
+              const d = computeEdgePath(fromPos, toPos);
+              const pathId = `topology-edge-${edge.from}-${edge.to}`;
               const isHighlighted =
                 edge.from === selectedId || edge.to === selectedId;
               const edgeColor = isLight ? edge.lightColor : edge.darkColor;
+
               return (
-                <g key={`${edge.from}-${edge.to}`}>
+                <g key={pathId}>
                   <path
-                    d={edge.path}
+                    id={pathId}
+                    d={d}
                     fill="none"
                     stroke={
                       isHighlighted
@@ -277,104 +418,128 @@ export function HeroWorkspaceViz() {
                     }
                     strokeWidth={isHighlighted ? 1.8 : 1.1}
                     strokeOpacity={isHighlighted ? 0.85 : 0.7}
-                    className="transition-all duration-300"
                   />
                   <circle
                     r={isHighlighted ? 3.2 : 2.3}
                     fill={edgeColor}
                     filter="url(#node-glow)"
                   >
-                    <animateMotion
-                      dur={edge.dur}
-                      repeatCount="indefinite"
-                      path={edge.path}
-                    />
+                    <animateMotion dur={edge.dur} repeatCount="indefinite">
+                      <mpath href={`#${pathId}`} />
+                    </animateMotion>
                   </circle>
                 </g>
               );
             })}
 
-            {/* Interactive System Nodes */}
-            {NODES.map((node) => {
-              const isSelected = node.id === selectedId;
-              const accentHex = isLight
-                ? node.accent === "cyan"
-                  ? "#0284C7"
-                  : "#2563EB"
-                : node.accent === "cyan"
-                  ? "#43D9FF"
-                  : "#5B8CFF";
-              const boxW = 104;
-              const boxH = 48;
-              return (
-                <g
-                  key={node.id}
-                  transform={`translate(${node.x - boxW / 2}, ${node.y - boxH / 2})`}
-                  onClick={() => setSelectedId(node.id)}
-                  onMouseEnter={() => setSelectedId(node.id)}
-                  className="cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Inspect ${node.label}`}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedId(node.id);
-                    }
-                  }}
-                >
-                  <rect
-                    width={boxW}
-                    height={boxH}
-                    rx="10"
-                    fill={
-                      isLight
-                        ? isSelected
-                          ? "#EFF6FF"
-                          : "#FFFFFF"
-                        : isSelected
-                          ? "#131B2E"
-                          : "#0B101B"
-                    }
-                    stroke={
-                      isSelected
-                        ? accentHex
-                        : isLight
-                          ? "rgba(15,23,42,0.14)"
-                          : "rgba(255,255,255,0.11)"
-                    }
-                    strokeWidth={isSelected ? 1.5 : 1}
-                    className="transition-all duration-200"
-                  />
-                  <circle
-                    cx="13"
-                    cy="17"
-                    r="2.8"
-                    fill={accentHex}
-                    opacity={isSelected ? 1 : 0.7}
-                  />
-                  <text
-                    x="22"
-                    y="20.5"
-                    fill={isLight ? "#0F172A" : "#F8FAFC"}
-                    fontSize="10.5"
-                    fontWeight="600"
-                    fontFamily="var(--font-geist), ui-sans-serif, sans-serif"
+            {/* Draggable System Nodes (active dragged node rendered last to stay on top) */}
+            {[...NODES]
+              .sort((a, b) =>
+                a.id === draggingId ? 1 : b.id === draggingId ? -1 : 0
+              )
+              .map((node) => {
+                const pos = positions[node.id];
+                const isSelected = node.id === selectedId;
+                const isDragging = node.id === draggingId;
+                const accentHex = isLight
+                  ? node.accent === "cyan"
+                    ? "#0284C7"
+                    : "#2563EB"
+                  : node.accent === "cyan"
+                    ? "#43D9FF"
+                    : "#5B8CFF";
+
+                return (
+                  <g
+                    key={node.id}
+                    transform={`translate(${pos.x - BOX_W / 2}, ${pos.y - BOX_H / 2})`}
+                    onPointerDown={(e) => handlePointerDown(e, node.id)}
+                    onPointerMove={(e) => handlePointerMove(e, node.id)}
+                    onPointerUp={(e) => handlePointerEnd(e, node.id)}
+                    onPointerCancel={(e) => handlePointerEnd(e, node.id)}
+                    onMouseEnter={() => {
+                      if (!draggingId) setSelectedId(node.id);
+                    }}
+                    className={cn(
+                      "touch-none focus:outline-none focus-visible:outline-none",
+                      isDragging ? "cursor-grabbing" : "cursor-grab"
+                    )}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${node.label}. Drag to reposition or press Enter to inspect.`}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedId(node.id);
+                      }
+                    }}
                   >
-                    {node.label}
-                  </text>
-                  <text
-                    x="13"
-                    y="35.5"
-                    fill={isLight ? "#475569" : "#94A3B8"}
-                    fontSize="8.8"
-                    fontFamily="var(--font-jetbrains-mono), ui-monospace, monospace"
-                  >
-                    {node.sub}
-                  </text>
-                </g>
-              );
-            })}
+                    {/* Subtle soft outer glow when selected/dragging */}
+                    {isSelected || isDragging ? (
+                      <rect
+                        x="-2.5"
+                        y="-2.5"
+                        width={BOX_W + 5}
+                        height={BOX_H + 5}
+                        rx="12"
+                        fill="none"
+                        stroke={accentHex}
+                        strokeOpacity={isDragging ? 0.45 : 0.25}
+                        strokeWidth={isDragging ? 2 : 1.5}
+                      />
+                    ) : null}
+
+                    <rect
+                      width={BOX_W}
+                      height={BOX_H}
+                      rx="10"
+                      fill={
+                        isLight
+                          ? isSelected
+                            ? "#EFF6FF"
+                            : "#FFFFFF"
+                          : isSelected
+                            ? "#131B2E"
+                            : "#0B101B"
+                      }
+                      stroke={
+                        isSelected
+                          ? accentHex
+                          : isLight
+                            ? "rgba(15,23,42,0.14)"
+                            : "rgba(255,255,255,0.11)"
+                      }
+                      strokeWidth={isSelected ? 1.5 : 1}
+                    />
+                    <circle
+                      cx="13"
+                      cy="17"
+                      r="2.8"
+                      fill={accentHex}
+                      opacity={isSelected ? 1 : 0.7}
+                    />
+                    <text
+                      x="22"
+                      y="20.5"
+                      fill={isLight ? "#0F172A" : "#F8FAFC"}
+                      fontSize="10.5"
+                      fontWeight="600"
+                      fontFamily="var(--font-geist), ui-sans-serif, sans-serif"
+                    >
+                      {node.label}
+                    </text>
+                    <text
+                      x="13"
+                      y="35.5"
+                      fill={isLight ? "#475569" : "#94A3B8"}
+                      fontSize="8.8"
+                      fontFamily="var(--font-jetbrains-mono), ui-monospace, monospace"
+                    >
+                      {node.sub}
+                    </text>
+                  </g>
+                );
+              })}
           </svg>
 
           {/* Active node inspection strip */}
@@ -401,7 +566,7 @@ export function HeroWorkspaceViz() {
               </p>
             </div>
             <span className="hidden rounded border border-slate-900/10 bg-slate-100 px-2 py-0.5 font-mono text-[9px] text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-[#94A3B8] sm:inline-block">
-              Click node
+              Drag nodes
             </span>
           </div>
         </div>
