@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2, Gauge } from "lucide-react";
 import { EXPERIENCES } from "@/data/experience";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { cn } from "@/lib/utils";
 
@@ -69,15 +70,24 @@ export function Experience() {
                 >
                   <span
                     className={cn(
-                      "h-2 w-2 rounded-full",
+                      "relative flex h-2 w-2 items-center justify-center rounded-full",
                       exp.current
                         ? "bg-sky-600 dark:bg-[#43D9FF]"
                         : "bg-blue-600/75 dark:bg-[#5B8CFF]/75"
                     )}
-                  />
+                  >
+                    {exp.current ? (
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-500 opacity-75 dark:bg-[#43D9FF]" />
+                    ) : null}
+                  </span>
                 </span>
 
-                <div className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white p-6 shadow-[0_10px_34px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-slate-900/20 dark:border-white/[0.08] dark:bg-[#0D111B]/85 dark:shadow-none dark:hover:border-white/[0.15] sm:p-8">
+                <SpotlightCard
+                  radius={520}
+                  spotlightColor="rgba(91, 140, 255, 0.08)"
+                  className="surface-specular rounded-2xl border border-slate-900/10 bg-white shadow-[0_10px_34px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-slate-900/20 dark:border-white/[0.08] dark:bg-[#0D111B]/85 dark:shadow-none dark:hover:border-white/[0.16]"
+                >
+                <div className="p-6 sm:p-8">
                   {/* Top metadata row */}
                   <div className="flex flex-col justify-between gap-4 border-b border-slate-900/8 pb-6 sm:flex-row sm:items-start dark:border-white/[0.07]">
                     <div>
@@ -205,6 +215,7 @@ export function Experience() {
                     </div>
                   ) : null}
                 </div>
+                </SpotlightCard>
               </motion.article>
             ))}
           </div>

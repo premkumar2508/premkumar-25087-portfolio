@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, FileText, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -20,6 +20,13 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -64,6 +71,13 @@ export function Navbar() {
 
   return (
     <>
+      {/* Ultra-thin scroll progress rail */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progressScaleX, transformOrigin: "0% 50%" }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-gradient-to-r from-[#2563EB] via-[#5B8CFF] to-[#0284C7] dark:from-[#5B8CFF] dark:via-[#43D9FF] dark:to-[#5B8CFF]"
+      />
+
       <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6 sm:pt-5">
         <div
           className={cn(

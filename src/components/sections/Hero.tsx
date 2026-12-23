@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, ArrowDownRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
 import { HeroWorkspaceViz } from "@/components/ui/HeroWorkspaceViz";
@@ -171,6 +171,20 @@ export function Hero() {
             <HeroWorkspaceViz />
           </div>
         </div>
+
+        {/* Subtle bottom scroll cue (desktop) */}
+        <motion.a
+          href="#about"
+          aria-label="Scroll to About section"
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.65 }}
+          className="mt-14 hidden w-fit items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 transition-colors hover:text-[#0F172A] dark:text-[#94A3B8]/75 dark:hover:text-[#F8FAFC] lg:inline-flex"
+        >
+          <span className="h-px w-8 bg-slate-900/20 dark:bg-white/20" />
+          <span>Scroll to explore</span>
+          <ArrowDown className="h-3 w-3 animate-bounce text-sky-600 dark:text-[#43D9FF]" />
+        </motion.a>
       </div>
     </section>
   );

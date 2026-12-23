@@ -33,8 +33,13 @@ export function EngineeringSnapshot() {
                 delay: idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative flex flex-col justify-between px-1 py-7 transition-colors hover:bg-slate-900/[0.02] sm:border-b sm:border-slate-900/8 sm:px-5 sm:py-8 lg:border-b-0 dark:hover:bg-white/[0.015] dark:sm:border-white/[0.06]"
+              className="group relative flex flex-col justify-between px-1 py-7 transition-colors hover:bg-slate-900/[0.025] sm:border-b sm:border-slate-900/8 sm:px-5 sm:py-8 lg:border-b-0 dark:hover:bg-white/[0.02] dark:sm:border-white/[0.06]"
             >
+              {/* Animated top accent rail on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#2563EB] to-[#0284C7] transition-transform duration-300 group-hover:scale-x-100 dark:from-[#5B8CFF] dark:to-[#43D9FF]"
+              />
               <div>
                 <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-slate-500 dark:text-[#94A3B8]/65">
                   <span>{metric.index}</span>

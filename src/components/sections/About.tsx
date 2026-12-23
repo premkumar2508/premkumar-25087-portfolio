@@ -40,6 +40,9 @@ export function About() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-slate-900/10 dark:ring-white/[0.08]"
                   />
+                  {/* Subtle architectural registration marks */}
+                  <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 font-mono text-[10px] text-slate-500/50 dark:text-white/30">+</span>
+                  <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 font-mono text-[10px] text-slate-500/50 dark:text-white/30">+</span>
 
                   {/* Bottom identity overlay */}
                   <div className="absolute inset-x-0 bottom-0 p-5">

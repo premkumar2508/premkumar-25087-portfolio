@@ -20,11 +20,10 @@ export function EngineeringLab() {
     PROFILE.engineeringMind.find((t) => t.id === activeId) ??
     PROFILE.engineeringMind[0];
 
-  const handleCommand = (e: React.FormEvent) => {
-    e.preventDefault();
-    const raw = commandInput.trim();
-    if (!raw) return;
-    const lower = raw.toLowerCase();
+  const executeCommand = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    const lower = trimmed.toLowerCase();
 
     if (lower === "clear") {
       setHistory([]);
@@ -57,11 +56,16 @@ export function EngineeringLab() {
       setActiveId("performance");
       response = "switched viewport -> 04 Performance Engineering";
     } else {
-      response = `unknown command '${raw}'. try 'help' or 'ls'.`;
+      response = `unknown command '${trimmed}'. try 'help' or 'ls'.`;
     }
 
-    setHistory((prev) => [...prev.slice(-3), `$ ${raw}`, `  → ${response}`]);
+    setHistory((prev) => [...prev.slice(-3), `$ ${trimmed}`, `  → ${response}`]);
     setCommandInput("");
+  };
+
+  const handleCommand = (e: React.FormEvent) => {
+    e.preventDefault();
+    executeCommand(commandInput);
   };
 
   return (
@@ -124,7 +128,7 @@ export function EngineeringLab() {
           </div>
 
           {/* Right interactive terminal console (stays crisp dark-shell code aesthetic in both themes) */}
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-900/15 bg-[#0A0E17] shadow-[0_24px_70px_rgba(15,23,42,0.18)] dark:border-white/[0.1] dark:shadow-[0_24px_70px_rgba(0,0,0,0.5)] lg:col-span-7">
+          <div className="surface-specular flex flex-col overflow-hidden rounded-2xl border border-slate-900/15 bg-[#0A0E17] shadow-[0_24px_70px_rgba(15,23,42,0.18)] dark:border-white/[0.12] dark:shadow-[0_24px_70px_rgba(0,0,0,0.55)] lg:col-span-7">
             <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#080B12] px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -216,6 +220,22 @@ export function EngineeringLab() {
             </div>
 
             <div className="border-t border-white/[0.08] bg-[#070A10] px-4 py-3 font-mono text-[11px]">
+              {/* One-tap quick commands */}
+              <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[9.5px] uppercase tracking-[0.14em] text-[#94A3B8]/60">
+                  Quick:
+                </span>
+                {["help", "ls", "whoami", "stack", "clear"].map((cmd) => (
+                  <button
+                    key={cmd}
+                    type="button"
+                    onClick={() => executeCommand(cmd)}
+                    className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] text-[#CBD5E1] transition-colors hover:border-[#43D9FF]/50 hover:bg-[#43D9FF]/10 hover:text-[#F8FAFC]"
+                  >
+                    {cmd}
+                  </button>
+                ))}
+              </div>
               {history.length > 0 ? (
                 <div className="mb-2 space-y-0.5 text-[#94A3B8]">
                   {history.map((entry, idx) => (

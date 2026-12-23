@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -47,8 +48,9 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-3xl border border-slate-900/12 bg-white p-8 shadow-[0_24px_70px_rgba(15,23,42,0.07)] sm:p-12 lg:p-16 dark:border-white/[0.1] dark:bg-[#0D111B]/85 dark:shadow-none"
+          className="surface-specular relative overflow-hidden rounded-3xl border border-slate-900/12 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.07)] dark:border-white/[0.12] dark:bg-[#0D111B]/85 dark:shadow-none"
         >
+          <SpotlightCard radius={620} spotlightColor="rgba(67, 217, 255, 0.08)" className="rounded-3xl p-8 sm:p-12 lg:p-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 [mask-image:radial-gradient(ellipse_70%_70%_at_80%_20%,#000_10%,transparent_80%)] dark:opacity-40"
@@ -194,6 +196,7 @@ export function Contact() {
               </a>
             </div>
           </div>
+          </SpotlightCard>
         </motion.div>
       </div>
     </section>

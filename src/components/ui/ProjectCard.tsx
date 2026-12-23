@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
+  ArrowDown,
   ArrowUpRight,
   Award,
   CheckCircle2,
@@ -18,6 +19,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
+import { SpotlightCard } from "./SpotlightCard";
 import { TechBadge } from "./TechBadge";
 import { cn } from "@/lib/utils";
 
@@ -254,8 +256,9 @@ export function ProjectCard({ project }: ProjectShowcaseProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative overflow-hidden rounded-3xl border border-slate-900/12 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.06)] transition-colors duration-300 hover:border-slate-900/22 dark:border-white/[0.09] dark:bg-[#0D111B]/80 dark:shadow-none dark:hover:border-white/[0.16]"
+      className="group relative overflow-hidden rounded-3xl border border-slate-900/12 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.06)] transition-colors duration-300 hover:border-slate-900/22 dark:border-white/[0.09] dark:bg-[#0D111B]/80 dark:shadow-none dark:hover:border-white/[0.18]"
     >
+      <SpotlightCard radius={560} spotlightColor="rgba(91, 140, 255, 0.08)">
       {/* Subtle top highlight line */}
       <div
         aria-hidden="true"
@@ -395,32 +398,60 @@ export function ProjectCard({ project }: ProjectShowcaseProps) {
             </div>
 
             <div className="flex-1 bg-grid-fine p-4 sm:p-5">
-              {view === "preview" ? (
-                project.id === "twinscape" ? (
-                  <TwinscapePreview />
+              <AnimatePresence mode="wait">
+                {view === "preview" ? (
+                  <motion.div
+                    key="preview"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {project.id === "twinscape" ? (
+                      <TwinscapePreview />
+                    ) : (
+                      <DevTrackPreview />
+                    )}
+                  </motion.div>
                 ) : (
-                  <DevTrackPreview />
-                )
-              ) : (
-                <div className="space-y-3">
-                  {project.architectureNodes.map((node, idx) => (
-                    <div
-                      key={node.layer}
-                      className="relative rounded-xl border border-slate-900/10 bg-white p-3.5 dark:border-white/[0.08] dark:bg-[#080B12]/90"
-                    >
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-sky-600 dark:text-[#43D9FF]">
-                        0{idx + 1} · {node.layer}
-                      </span>
-                      <p className="mt-1 font-sans text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                        {node.title}
-                      </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
-                        {node.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
+                  <motion.div
+                    key="architecture"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-0"
+                  >
+                    {project.architectureNodes.map((node, idx) => (
+                      <div key={node.layer} className="relative">
+                        <div className="rounded-xl border border-slate-900/10 bg-white/95 p-3.5 shadow-sm transition-colors hover:border-blue-600/35 dark:border-white/[0.09] dark:bg-[#080B12]/90 dark:shadow-none dark:hover:border-[#43D9FF]/35">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-sky-600 dark:text-[#43D9FF]">
+                              0{idx + 1} · {node.layer}
+                            </span>
+                            <span className="h-1.5 w-1.5 rounded-full bg-blue-600/70 dark:bg-[#5B8CFF]/80" />
+                          </div>
+                          <p className="mt-1 font-sans text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                            {node.title}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                            {node.detail}
+                          </p>
+                        </div>
+                        {idx < project.architectureNodes.length - 1 ? (
+                          <div
+                            aria-hidden="true"
+                            className="flex flex-col items-center py-0.5 text-sky-600/65 dark:text-[#43D9FF]/60"
+                          >
+                            <span className="h-2.5 w-px bg-gradient-to-b from-[#2563EB]/50 to-[#0284C7]/60 dark:from-[#5B8CFF]/50 dark:to-[#43D9FF]/70" />
+                            <ArrowDown className="-mt-1 h-3 w-3" />
+                          </div>
+                        ) : null}
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 
@@ -429,7 +460,7 @@ export function ProjectCard({ project }: ProjectShowcaseProps) {
             {project.decisions.map((decision) => (
               <div
                 key={decision.title}
-                className="rounded-xl border border-slate-900/8 bg-slate-50 p-3.5 dark:border-white/[0.07] dark:bg-[#080B12]/65"
+                className="rounded-xl border border-slate-900/8 bg-slate-50 p-3.5 transition-colors hover:border-blue-600/25 dark:border-white/[0.07] dark:bg-[#080B12]/65 dark:hover:border-[#5B8CFF]/25"
               >
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-blue-600 dark:text-[#5B8CFF]">
                   {decision.title}
@@ -442,6 +473,7 @@ export function ProjectCard({ project }: ProjectShowcaseProps) {
           </div>
         </div>
       </div>
+      </SpotlightCard>
     </motion.article>
   );
 }

@@ -12,7 +12,7 @@ import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] text-[#0F172A] transition-colors duration-250 dark:bg-[#080B12] dark:text-[#F8FAFC]">
+    <div className="relative min-h-screen bg-[#F8FAFC] text-[#0F172A] transition-colors duration-300 dark:bg-[#080B12] dark:text-[#F8FAFC]">
       <Navbar />
       <main>
         <Hero />
